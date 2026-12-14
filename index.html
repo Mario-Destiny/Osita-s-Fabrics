@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Osita’s Fabric – Handmade baking pans, Port Harcourt</title>
+<meta name="claude:search" content="Website for Osita’s Fabric, a small workshop in Port Harcourt, Nigeria that makes baking pans by hand. Visitors see the pan range, custom sizing, and how to order by WhatsApp or phone. Warm metal and oven-gold look. Similar to a local craft-maker or bakeware shop page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f2; --surface:#ffffff; --ink:#1d2730; --muted:#55616c; --line:#cfd5da;
+  --gold:#e0a040; --gold-ink:#1d2730; --steel:#2c3640;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#161c22; --surface:#1f2730; --ink:#eef0f2; --muted:#a3adb6; --line:#33404b; --gold:#e0a040; --gold-ink:#1d2730; --steel:#0f1419;}
+}
+:root[data-theme="dark"]{--bg:#161c22; --surface:#1f2730; --ink:#eef0f2; --muted:#a3adb6; --line:#33404b; --gold:#e0a040; --gold-ink:#1d2730; --steel:#0f1419;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:600;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:34rem;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 1.75rem}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.pan{width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#f4f6f8 0,#c3cad1 38%,#8c96a0 72%,#6d7781 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 10px rgba(255,255,255,.35);position:relative}
+.pan::before{content:"";position:absolute;inset:11%;border-radius:50%;
+  background:radial-gradient(circle at 60% 65%,#a7b0b8 0,#d9dee3 55%,#bcc4cb 100%);
+  box-shadow:inset 0 8px 18px rgba(0,0,0,.3),inset 0 -4px 8px rgba(255,255,255,.5)}
+.pan::after{content:"";position:absolute;inset:44% 44%;border-radius:50%;background:var(--gold);opacity:.0}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
+.lede{color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.range{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.item h3{font-size:1.3rem;margin-bottom:.4rem}
+.item p{margin:0;color:var(--muted);font-size:.98rem}
+.item .size{display:block;margin-top:.9rem;font-weight:600;font-size:.95rem}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.why h3{font-size:1.25rem;margin-bottom:.4rem}
+.why p{margin:0;color:var(--muted)}
+.order{background:var(--steel);color:#eef0f2;border-radius:20px;padding:2.5rem;border:0}
+.order h2{color:#fff}
+.order p{color:#c3cad1;max-width:34rem;margin:0 0 1.5rem}
+.order .btn.alt{color:#fff;border-color:#fff}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:1rem}.pan{max-width:260px;order:-1}.order{padding:1.75rem}}
+@media (prefers-reduced-motion:no-preference){.pan{animation:settle .9s cubic-bezier(.2,.7,.2,1) both}@keyframes settle{from{transform:rotate(-14deg) scale(.94);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Osita’s Fabric</a>
+    <a class="btn" href="#order">Order a pan</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Baking pans made by hand in Port Harcourt.</h1>
+        <p>Strong, even-heating pans for home bakers and bakeries. Choose a standard size or tell us the size you need and we will make it.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan.">Order on WhatsApp</a>
+          <a class="btn alt" href="#range">See the pans</a>
+        </div>
+      </div>
+      <div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
+    </div>
+
+    <section id="range">
+      <h2>The pans</h2>
+      <p class="lede">Sizes below are examples. Ask for anything not listed.</p>
+      <div class="range">
+        <div class="item"><h3>Round cake pans</h3><p>For sponge, birthday and wedding cake layers.</p><span class="size">6, 8, 10 and 12 inch</span></div>
+        <div class="item"><h3>Loaf pans</h3><p>For bread, banana bread and pound cake.</p><span class="size">Small, medium and large</span></div>
+        <div class="item"><h3>Baking trays</h3><p>Flat trays for pastries, chin chin, buns and cookies.</p><span class="size">Home and bakery sizes</span></div>
+        <div class="item"><h3>Custom sizes</h3><p>Tell us the size and shape. We will quote you and make it.</p><span class="size">Made to order</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why bakers choose us</h2>
+      <div class="why">
+        <div><h3>Made locally</h3><p>Every pan is made in our workshop in Port Harcourt, so you can ask questions and get repairs.</p></div>
+        <div><h3>Built to last</h3><p>Thick metal and clean seams that do not warp in a hot oven.</p></div>
+        <div><h3>Fair prices</h3><p>You deal directly with the maker, with discounts for bakeries ordering in bulk.</p></div>
+      </div>
+    </section>
+
+    <section id="order" style="border-top:0">
+      <div class="order">
+        <h2>Ready to order?</h2>
+        <p>Send us a message with the pan, the size and how many you need. We will reply with the price and when it will be ready.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan.">Chat on WhatsApp</a>
+          <a class="btn alt" href="tel:+2348068756279">Call 0806 875 6279</a>
+          <a class="btn alt" href="tel:+2348065733400">Call 0806 573 3400</a>
+          <a class="btn alt" href="mailto:brightdimkpa49@gmail.com">Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Osita’s Fabric · Handmade baking pans · Port Harcourt, Rivers State, Nigeria</footer>
+</div>
+</body>
+</html>
