@@ -5,6 +5,8 @@
 <title>Osita’s Fabric – Handmade baking pans, Port Harcourt</title>
 <meta name="claude:search" content="Website for Osita’s Fabric, a small workshop in Port Harcourt, Nigeria that makes baking pans by hand. Visitors see the pan range, custom sizing, and how to order by WhatsApp or phone. Warm metal and oven-gold look. Similar to a local craft-maker or bakeware shop page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Osita’s Fabric makes handmade cake pans, bread pans and baking trays in Port Harcourt, Nigeria. Custom sizes for bakeries. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23e0a040%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27%231d2730%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +49,11 @@ section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
 .item h3{font-size:1.3rem;margin-bottom:.4rem}
 .item p{margin:0;color:var(--muted);font-size:.98rem}
 .item .size{display:block;margin-top:.9rem;font-weight:600;font-size:.95rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--gold-ink);font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:.8rem}
+.steps h3{font-size:1.2rem;margin-bottom:.3rem}.steps p{margin:0;color:var(--muted);font-size:.98rem}
+.about{max-width:40rem}.about p{margin:0 0 1rem;color:var(--muted)}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
 .why h3{font-size:1.25rem;margin-bottom:.4rem}
 .why p{margin:0;color:var(--muted)}
@@ -99,10 +106,28 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
       </div>
     </section>
 
+    <section id="about">
+      <h2>Meet Osita Bright</h2>
+      <div class="about">
+        <p>Osita Bright, known to his bakery partners as Bright, makes cake pans and bread pans by hand in Port Harcourt. Bakeries and home bakers come to him when a standard pan does not fit their recipe or their oven.</p>
+        <p>If you have a size, a shape or a quantity in mind, send it over. Every pan is made for the job it will do.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How to order</h2>
+      <p class="lede">No account and no online checkout. You talk to the maker directly.</p>
+      <ol class="steps">
+        <li><h3>Send your request</h3><p>Message us on WhatsApp with the pan, the size and how many you need.</p></li>
+        <li><h3>Get your quote</h3><p>We reply with the price and the date it will be ready. Custom sizes are quoted per order.</p></li>
+        <li><h3>Pay and receive</h3><p>Pay to confirm the order, then collect in Port Harcourt or have it delivered. We quote delivery and international shipping separately.</p></li>
+      </ol>
+    </section>
+
     <section id="order" style="border-top:0">
       <div class="order">
         <h2>Ready to order?</h2>
-        <p>Send us a message with the pan, the size and how many you need. We will reply with the price and when it will be ready.</p>
+        <p>Send us a message with the pan, the size and how many you need. You can also call or email. We will reply with the price and when it will be ready.</p>
         <div class="actions">
           <a class="btn" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan.">Chat on WhatsApp</a>
           <a class="btn alt" href="tel:+2348068756279">Call 0806 875 6279</a>
