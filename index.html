@@ -6,31 +6,33 @@
 <meta name="claude:search" content="Website for Osita’s Fabric, a small workshop in Port Harcourt, Nigeria that makes baking pans by hand. Visitors see the pan range, custom sizing, and how to order by WhatsApp or phone. Warm metal and oven-gold look. Similar to a local craft-maker or bakeware shop page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Osita’s Fabric makes handmade cake pans, bread pans and baking trays in Port Harcourt, Nigeria. Custom sizes for bakeries. Order on WhatsApp.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23e0a040%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27%231d2730%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23ffd23f%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27%230f3d3e%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Fresh palette: deep teal, bright teal, sunshine */
 :root{
-  --bg:#eef0f2; --surface:#ffffff; --ink:#1d2730; --muted:#55616c; --line:#cfd5da;
-  --gold:#e0a040; --gold-ink:#1d2730; --steel:#2c3640;
+  --bg:#f1fbf9; --surface:#ffffff; --ink:#0f2a2b; --muted:#43605f; --line:#c3e4df;
+  --gold:#ffd23f; --gold-ink:#0f3d3e; --teal:#14b8a6; --band:#d6f3ee; --focus:#0b7f74; --steel:#0f3d3e;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#161c22; --surface:#1f2730; --ink:#eef0f2; --muted:#a3adb6; --line:#33404b; --gold:#e0a040; --gold-ink:#1d2730; --steel:#0f1419;}
+  :root:not([data-theme="light"]){--bg:#0a2223; --surface:#10393b; --ink:#ecfaf8; --muted:#9ccbc6; --line:#1f4d4f; --band:#0f3d3e; --focus:#ffd23f; --steel:#0f3d3e;}
 }
-:root[data-theme="dark"]{--bg:#161c22; --surface:#1f2730; --ink:#eef0f2; --muted:#a3adb6; --line:#33404b; --gold:#e0a040; --gold-ink:#1d2730; --steel:#0f1419;}
+:root[data-theme="dark"]{--bg:#0a2223; --surface:#10393b; --ink:#ecfaf8; --muted:#9ccbc6; --line:#1f4d4f; --band:#0f3d3e; --focus:#ffd23f; --steel:#0f3d3e;}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
 .brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
 .btn{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:600;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--gold) 62%)}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em}
 .hero p{max-width:34rem;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 1.75rem}
 .actions{display:flex;gap:.8rem;flex-wrap:wrap}
@@ -45,14 +47,15 @@ section{padding:3.5rem 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
 .lede{color:var(--muted);max-width:36rem;margin:0 0 2rem}
 .range{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.item{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:1.4rem}
 .item h3{font-size:1.3rem;margin-bottom:.4rem}
 .item p{margin:0;color:var(--muted);font-size:.98rem}
 .item .size{display:block;margin-top:.9rem;font-weight:600;font-size:.95rem}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--gold-ink);font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:.8rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--teal);color:#06292a;font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:.8rem}
 .steps h3{font-size:1.2rem;margin-bottom:.3rem}.steps p{margin:0;color:var(--muted);font-size:.98rem}
+#how{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);border-top:0}
 .about{max-width:40rem}.about p{margin:0 0 1rem;color:var(--muted)}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
 .why h3{font-size:1.25rem;margin-bottom:.4rem}
@@ -76,7 +79,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
   <main id="top">
     <div class="hero">
       <div>
-        <h1>Baking pans made by hand in Port Harcourt.</h1>
+        <h1>Baking pans <em>made by hand</em> in Port Harcourt.</h1>
         <p>Strong, even-heating pans for home bakers and bakeries. Choose a standard size or tell us the size you need and we will make it.</p>
         <div class="actions">
           <a class="btn" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan.">Order on WhatsApp</a>
