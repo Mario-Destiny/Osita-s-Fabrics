@@ -20,7 +20,7 @@
   :root:not([data-theme="light"]){--bg:#0a2223; --surface:#10393b; --ink:#ecfaf8; --muted:#9ccbc6; --line:#1f4d4f; --band:#0f3d3e; --focus:#ffd23f; --steel:#0f3d3e;}
 }
 :root[data-theme="dark"]{--bg:#0a2223; --surface:#10393b; --ink:#ecfaf8; --muted:#9ccbc6; --line:#1f4d4f; --band:#0f3d3e; --focus:#ffd23f; --steel:#0f3d3e;}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(5.2rem + env(safe-area-inset-top,0px))}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
@@ -188,6 +188,12 @@ dialog#lb button{border:0;border-radius:999px;background:var(--gold);color:var(-
  .cstage{top:calc(.5rem + env(safe-area-inset-top,0px))}.cstage svg{max-width:210px}.cstep{min-height:42vh}.cstep h3{font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce){.hammer,.spark,.fl b{animation:none}}
+
+/* sticky header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 10px 18px -12px rgba(15,61,62,.35);clip-path:inset(0 -100vmax -16px 0);transition:box-shadow .2s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:39}
+.cstage{top:calc(5.8rem + env(safe-area-inset-top,0px))!important}
+@media (max-width:760px){.cstage{top:calc(5.2rem + env(safe-area-inset-top,0px))!important}}
 </style>
 </head>
 <body>
