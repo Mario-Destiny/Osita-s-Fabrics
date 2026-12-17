@@ -66,7 +66,59 @@ section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
 .order .btn.alt{color:#fff;border-color:#fff}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:1rem}.pan{max-width:260px;order:-1}.order{padding:1.75rem}}
-@media (prefers-reduced-motion:no-preference){.pan{animation:settle .9s cubic-bezier(.2,.7,.2,1) both}@keyframes settle{from{transform:rotate(-14deg) scale(.94);opacity:0}to{transform:none;opacity:1}}}
+@media (prefers-reduced-motion:no-preference){.pan{animation:settle .9s cubic-bezier(.2,.7,.2,1) backwards}@keyframes settle{from{transform:rotate(-14deg) scale(.94);opacity:0}to{transform:none;opacity:1}}}
+
+/* polish: hover, reveal, ticker, builder */
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,61,62,.25)}
+.btn:active{transform:translateY(0)}
+.item,.steps li,.why>div{transition:transform .25s,box-shadow .25s,border-color .25s}
+.item{position:relative;overflow:hidden}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(20,184,166,.22),transparent 65%)}
+.item:hover,.steps li:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(15,61,62,.2);border-color:var(--teal)}
+.item:hover::after{opacity:1}
+.ask{display:inline-block;margin-top:.9rem;font-weight:600;color:var(--focus);text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s,transform .2s}
+.item:hover .ask{border-color:currentColor;transform:translateX(4px)}
+.why>div{padding:1.2rem;border-radius:14px}
+.why>div:hover{background:var(--surface);transform:translateY(-4px);box-shadow:0 10px 24px rgba(15,61,62,.12)}
+.js .rv{opacity:0}
+.js .rv.in{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.pan{cursor:pointer;transition:transform .15s ease-out;will-change:transform}
+.pan.spin{animation:spin .9s cubic-bezier(.3,.7,.2,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin:1rem 0 0}
+.ticker{overflow:hidden;background:var(--teal);color:#06292a;border-radius:999px;padding:.7rem 0;font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:1rem}
+.track{display:flex;width:max-content;animation:tick 28s linear infinite}
+.track span{padding:0 1.4rem;white-space:nowrap}
+.track span::after{content:"\2726";margin-left:2.8rem;opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker:hover .track{animation-play-state:paused}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
+.stage{background:var(--band);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.stage svg{width:100%;max-width:340px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+#g{transform-origin:150px 110px;transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+#g>g{transition:opacity .3s}
+.stage .dims{font:700 1.3rem "Bricolage Grotesque",sans-serif;margin:.8rem 0 .2rem}
+.stage .serv{margin:0;color:var(--muted);font-size:.95rem}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;display:grid;gap:1.2rem;align-content:start}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:.5rem;padding:0}
+.chip{display:inline-block;position:relative;margin:0 .4rem .4rem 0}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:.5rem 1.1rem;border:2px solid var(--line);border-radius:999px;font-weight:600;transition:all .2s}
+.chip:hover span{border-color:var(--teal)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#06292a}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.qty{display:flex;align-items:center;gap:.8rem}
+.qty button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.3rem sans-serif;cursor:pointer;transition:all .2s}
+.qty button:hover{border-color:var(--teal);background:var(--teal);color:#06292a}
+.qty output{min-width:2.5rem;text-align:center;font:700 1.4rem "Bricolage Grotesque",sans-serif}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:3.5rem;height:3.5rem;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .2s;z-index:20}
+.fab:hover{transform:scale(1.1) rotate(-6deg)}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1}.js .rv.in{animation:none}.track{animation:none}.pan.spin{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -83,20 +135,23 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
         <p>Strong, even-heating pans for home bakers and bakeries. Choose a standard size or tell us the size you need and we will make it.</p>
         <div class="actions">
           <a class="btn" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan.">Order on WhatsApp</a>
-          <a class="btn alt" href="#range">See the pans</a>
+          <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
+      <div><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
+        <p class="hint">Move over the pan, or tap it.</p></div>
     </div>
+
+    <div class="ticker" aria-hidden="true"><div class="track"><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span></div></div>
 
     <section id="range">
       <h2>The pans</h2>
       <p class="lede">Sizes below are examples. Ask for anything not listed.</p>
       <div class="range">
-        <div class="item"><h3>Round cake pans</h3><p>For sponge, birthday and wedding cake layers.</p><span class="size">6, 8, 10 and 12 inch</span></div>
-        <div class="item"><h3>Loaf pans</h3><p>For bread, banana bread and pound cake.</p><span class="size">Small, medium and large</span></div>
-        <div class="item"><h3>Baking trays</h3><p>Flat trays for pastries, chin chin, buns and cookies.</p><span class="size">Home and bakery sizes</span></div>
-        <div class="item"><h3>Custom sizes</h3><p>Tell us the size and shape. We will quote you and make it.</p><span class="size">Made to order</span></div>
+        <div class="item"><h3>Round cake pans</h3><p>For sponge, birthday and wedding cake layers.</p><span class="size">6, 8, 10 and 12 inch</span><a class="ask" href="https://wa.me/2348065733400?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20your%20round%20cake%20pans.">Ask about this &rarr;</a></div>
+        <div class="item"><h3>Loaf pans</h3><p>For bread, banana bread and pound cake.</p><span class="size">Small, medium and large</span><a class="ask" href="https://wa.me/2348065733400?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20your%20loaf%20pans.">Ask about this &rarr;</a></div>
+        <div class="item"><h3>Baking trays</h3><p>Flat trays for pastries, chin chin, buns and cookies.</p><span class="size">Home and bakery sizes</span><a class="ask" href="https://wa.me/2348065733400?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20your%20baking%20trays.">Ask about this &rarr;</a></div>
+        <div class="item"><h3>Custom sizes</h3><p>Tell us the size and shape. We will quote you and make it.</p><span class="size">Made to order</span><a class="ask" href="https://wa.me/2348065733400?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20your%20custom%20sizes.">Ask about this &rarr;</a></div>
       </div>
     </section>
 
@@ -114,6 +169,43 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
       <div class="about">
         <p>Osita Bright, known to his bakery partners as Bright, makes cake pans and bread pans by hand in Port Harcourt. Bakeries and home bakers come to him when a standard pan does not fit their recipe or their oven.</p>
         <p>If you have a size, a shape or a quantity in mind, send it over. Every pan is made for the job it will do.</p>
+      </div>
+    </section>
+
+    <section id="builder">
+      <h2>Design your pan</h2>
+      <p class="lede">Pick a shape and size and watch the pan change. When it looks right, send the request to us in one tap.</p>
+      <div class="builder">
+        <div class="stage">
+          <svg viewBox="0 0 300 220" role="img" aria-label="Preview of the pan you are designing">
+            <defs>
+              <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#7f8a94"/></linearGradient>
+              <linearGradient id="mi" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3e7ea"/><stop offset="1" stop-color="#98a2ab"/></linearGradient>
+            </defs>
+            <g id="g">
+              <g id="s-round"><circle cx="150" cy="110" r="95" fill="url(#mt)"/><circle cx="150" cy="110" r="82" fill="url(#mi)"/></g>
+              <g id="s-square"><rect x="55" y="15" width="190" height="190" rx="12" fill="url(#mt)"/><rect x="68" y="28" width="164" height="164" rx="7" fill="url(#mi)"/></g>
+              <g id="s-loaf"><rect x="55" y="67" width="190" height="86" rx="14" fill="url(#mt)"/><rect x="67" y="79" width="166" height="62" rx="8" fill="url(#mi)"/></g>
+            </g>
+          </svg>
+          <p class="dims" id="dims"></p>
+          <p class="serv" id="serv"></p>
+        </div>
+        <form class="controls" id="bf" onsubmit="return false">
+          <fieldset><legend>Shape</legend>
+            <label class="chip"><input type="radio" name="shape" value="round" checked><span>Round</span></label>
+            <label class="chip"><input type="radio" name="shape" value="square"><span>Square</span></label>
+            <label class="chip"><input type="radio" name="shape" value="loaf"><span>Loaf</span></label>
+          </fieldset>
+          <div><label for="size"><b id="sizeLabel">Size</b></label><input type="range" id="size" min="6" max="16" step="1" value="10"></div>
+          <fieldset><legend>Depth</legend>
+            <label class="chip"><input type="radio" name="depth" value="2"><span>2 in</span></label>
+            <label class="chip"><input type="radio" name="depth" value="3" checked><span>3 in</span></label>
+            <label class="chip"><input type="radio" name="depth" value="4"><span>4 in</span></label>
+          </fieldset>
+          <div><b>How many?</b><div class="qty"><button type="button" id="qm" aria-label="One fewer">&minus;</button><output id="qv">1</output><button type="button" id="qp" aria-label="One more">+</button></div></div>
+          <a class="btn" id="send" href="#">Request this on WhatsApp</a>
+        </form>
       </div>
     </section>
 
@@ -143,5 +235,42 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 
   <footer>Osita’s Fabric · Handmade baking pans · Port Harcourt, Rivers State, Nigeria</footer>
 </div>
+<a class="fab" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan." aria-label="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.6.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<script>
+(function(){
+document.documentElement.classList.add("js");
+var $=function(i){return document.getElementById(i)};
+var els=document.querySelectorAll(".item,.steps li,.why>div,.about,.order,.builder,section>h2");
+els.forEach(function(e,i){e.classList.add("rv");e.style.setProperty("--d",(i%4)*0.08+"s")});
+if("IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:0.12});
+ els.forEach(function(e){io.observe(e)});
+}else{els.forEach(function(e){e.classList.add("in")})}
+document.querySelectorAll(".item").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+var pan=document.querySelector(".pan"),hero=document.querySelector(".hero");
+hero.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=pan.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);x=Math.max(-1.5,Math.min(1.5,x));y=Math.max(-1.5,Math.min(1.5,y));pan.style.transform="perspective(700px) rotateX("+(-y*12)+"deg) rotateY("+(x*12)+"deg)"});
+hero.addEventListener("pointerleave",function(){pan.style.transform=""});
+pan.addEventListener("click",function(){pan.classList.remove("spin");void pan.offsetWidth;pan.classList.add("spin")});
+var S={shape:"round",size:10,depth:3,qty:1};
+var names={round:"round",square:"square",loaf:"loaf"};
+function render(){
+ var w=Math.round(S.size*0.45),dims,area;
+ $("g").style.transform="scale("+(S.size/16)+")";
+ ["round","square","loaf"].forEach(function(n){$("s-"+n).style.opacity=(n===S.shape)?1:0});
+ if(S.shape==="round"){dims=S.size+" in round, "+S.depth+" in deep";area=Math.PI*Math.pow(S.size/2,2)/4.2;$("sizeLabel").textContent="Diameter: "+S.size+" in"}
+ else if(S.shape==="square"){dims=S.size+" x "+S.size+" in, "+S.depth+" in deep";area=S.size*S.size/4;$("sizeLabel").textContent="Side: "+S.size+" in"}
+ else{dims=S.size+" x "+w+" in, "+S.depth+" in deep";area=S.size*w/4.5;$("sizeLabel").textContent="Length: "+S.size+" in (width "+w+" in)"}
+ $("dims").textContent=dims;
+ $("serv").textContent="Rough guide: serves about "+Math.max(1,Math.round(area))+" people.";
+ $("qv").textContent=S.qty;
+ var msg="Hello Osita\u2019s Fabric, I would like a quote for "+S.qty+" "+names[S.shape]+" pan"+(S.qty>1?"s":"")+": "+dims+".";
+ $("send").href="https://wa.me/2348065733400?text="+encodeURIComponent(msg);
+}
+$("bf").addEventListener("input",function(e){var t=e.target;if(t.name==="shape")S.shape=t.value;else if(t.name==="depth")S.depth=+t.value;else if(t.id==="size")S.size=+t.value;render()});
+$("qm").addEventListener("click",function(){S.qty=Math.max(1,S.qty-1);render()});
+$("qp").addEventListener("click",function(){S.qty=Math.min(500,S.qty+1);render()});
+render();
+})();
+</script>
 </body>
 </html>
