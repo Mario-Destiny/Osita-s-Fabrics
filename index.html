@@ -119,6 +119,27 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .fab:hover{transform:scale(1.1) rotate(-6deg)}
 @media (max-width:760px){.builder{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1}.js .rv.in{animation:none}.track{animation:none}.pan.spin{animation:none}*{transition-duration:.01ms!important}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:1rem}
+.tile{position:relative;margin:0;border-radius:16px;overflow:hidden;border:2px dashed var(--teal);background:repeating-linear-gradient(135deg,var(--band) 0 14px,transparent 14px 28px),var(--surface);transition:transform .25s,box-shadow .25s}
+.tile:first-child{grid-column:span 2;grid-row:span 2}
+.tile .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;padding:1rem;color:var(--muted);font-size:.9rem}
+.tile .ph svg{width:2.4rem;height:2.4rem;color:var(--teal)}
+.tile .ph b{color:var(--ink);font:700 1.05rem "Bricolage Grotesque",sans-serif}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile.has{border:0;cursor:zoom-in}
+.tile.has .ph{display:none}
+.tile:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(15,61,62,.22)}
+.tile.has:hover img{transform:scale(1.06)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:.7rem 1rem;color:#fff;font-weight:600;background:linear-gradient(transparent,rgba(6,41,42,.85));display:none}
+.tile.has figcaption{display:block}
+dialog#lb{border:0;border-radius:16px;padding:0;max-width:min(92vw,900px);background:var(--surface);color:var(--ink)}
+dialog#lb::backdrop{background:rgba(6,41,42,.8)}
+dialog#lb img{display:block;max-width:100%;max-height:80vh;margin:0 auto}
+dialog#lb p{margin:0;padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+dialog#lb button{border:0;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-weight:600;padding:.5rem 1.1rem;cursor:pointer}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}}
 </style>
 </head>
 <body>
@@ -171,6 +192,21 @@ input[type=range]{width:100%;accent-color:var(--teal)}
         <p>If you have a size, a shape or a quantity in mind, send it over. Every pan is made for the job it will do.</p>
       </div>
     </section>
+
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <p class="lede">A look at the pans and the work behind them. Photos are coming soon.</p>
+      <div class="gallery">
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Osita in the workshop</b><span>Your best photo goes here</span></div><img src="images/pan-1.jpg" alt="Osita in the workshop" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Osita in the workshop</figcaption></figure>
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Round cake pans</b><span>Photo of round pans</span></div><img src="images/pan-2.jpg" alt="Round cake pans" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Round cake pans</figcaption></figure>
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Loaf pans</b><span>Photo of loaf pans</span></div><img src="images/pan-3.jpg" alt="Loaf pans" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Loaf pans</figcaption></figure>
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Baking trays</b><span>Photo of trays</span></div><img src="images/pan-4.jpg" alt="Baking trays" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Baking trays</figcaption></figure>
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Custom orders</b><span>A special-size pan</span></div><img src="images/pan-5.jpg" alt="Custom orders" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Custom orders</figcaption></figure>
+        <figure class="tile"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Pans at a bakery</b><span>A customer using his pans</span></div><img src="images/pan-6.jpg" alt="Pans at a bakery" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><figcaption>Pans at a bakery</figcaption></figure>
+      </div>
+    </section>
+
+    <dialog id="lb"><img alt=""><p><span></span><button type="button">Close</button></p></dialog>
 
     <section id="builder">
       <h2>Design your pan</h2>
@@ -240,7 +276,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 (function(){
 document.documentElement.classList.add("js");
 var $=function(i){return document.getElementById(i)};
-var els=document.querySelectorAll(".item,.steps li,.why>div,.about,.order,.builder,section>h2");
+var els=document.querySelectorAll(".item,.tile,.steps li,.why>div,.about,.order,.builder,section>h2");
 els.forEach(function(e,i){e.classList.add("rv");e.style.setProperty("--d",(i%4)*0.08+"s")});
 if("IntersectionObserver" in window){
  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:0.12});
@@ -269,6 +305,10 @@ function render(){
 $("bf").addEventListener("input",function(e){var t=e.target;if(t.name==="shape")S.shape=t.value;else if(t.name==="depth")S.depth=+t.value;else if(t.id==="size")S.size=+t.value;render()});
 $("qm").addEventListener("click",function(){S.qty=Math.max(1,S.qty-1);render()});
 $("qp").addEventListener("click",function(){S.qty=Math.min(500,S.qty+1);render()});
+
+var lb=$("lb");
+document.querySelectorAll(".tile").forEach(function(t){t.addEventListener("click",function(){if(!t.classList.contains("has"))return;var im=t.querySelector("img");lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.querySelector("span").textContent=im.alt;lb.showModal()})});
+lb.addEventListener("click",function(e){if(e.target===lb||e.target.tagName==="BUTTON")lb.close()});
 render();
 })();
 </script>
