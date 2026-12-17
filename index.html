@@ -194,6 +194,13 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;backgroun
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:39}
 .cstage{top:calc(5.8rem + env(safe-area-inset-top,0px))!important}
 @media (max-width:760px){.cstage{top:calc(5.2rem + env(safe-area-inset-top,0px))!important}}
+
+/* mascot */
+.panwrap{position:relative}
+.mascot{position:absolute;left:-7%;bottom:2.4rem;width:clamp(150px,22vw,200px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;z-index:3}
+.mascot .bubble{width:80%;margin-bottom:-14px;margin-left:4%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.mascot img{width:74%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#d6f3ee;border:5px solid var(--teal);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+@media (max-width:760px){.panwrap{order:-1}.mascot{left:0;bottom:1.8rem;width:150px}}
 </style>
 </head>
 <body>
@@ -213,8 +220,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
-        <p class="hint">Move over the pan, or tap it.</p></div>
+      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
+        <p class="hint">Move over the pan, or tap it.</p><div class="mascot"><svg class="bubble" viewBox="0 0 160 118" aria-hidden="true"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><circle cx="118" cy="88" r="7" fill="#fff" stroke="#14b8a6" stroke-width="3"/><circle cx="128" cy="104" r="4.500" fill="#fff" stroke="#14b8a6" stroke-width="3"/><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></svg><img src="images/mascot.webp" width="640" height="640" decoding="async" alt="Friendly cartoon baker waving hello"></div></div>
     </div>
 
     <div class="ticker" aria-hidden="true"><div class="track"><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span></div></div>
