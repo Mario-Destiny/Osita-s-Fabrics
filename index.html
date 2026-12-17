@@ -201,6 +201,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pan .mpic{position:absolute;inset:12%;width:76%;height:76%;border-radius:50%;object-fit:cover;background:#d6f3ee;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
 .pan .wel{position:absolute;left:-35%;top:0;width:135%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));z-index:2}
 @media (max-width:760px){.panwrap{order:-1}.pan{max-width:230px;margin:0 0 0 auto}}
+
+/* apprenticeship + form */
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
+.learn .item h3{font-size:1.25rem}
+.perks{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem;padding:0;list-style:none}
+.perks li{background:var(--band);border-radius:999px;padding:.5rem 1.1rem;font-weight:600;font-size:.97rem}
+.apply{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:2rem;max-width:760px}
+.apply h3{font-size:1.6rem;margin-bottom:.3rem}
+.apply .note{color:var(--muted);margin:0 0 1.4rem;font-size:.97rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fgrid .full{grid-column:1/-1}
+.field label{display:block;font-weight:600;margin-bottom:.35rem;font-size:.97rem}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:.7rem .9rem;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--teal)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.25)}
+.req{color:#c0392b}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--muted)}
+.check input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--teal);flex:none}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.fmsg{margin:1rem 0 0;padding:.9rem 1.1rem;border-radius:12px;font-weight:600;display:none}
+.fmsg.ok{display:block;background:#d6f3ee;color:#0f3d3e}
+.fmsg.err{display:block;background:#fde8e6;color:#7a1f16}
+.fmsg a{color:inherit;text-decoration:underline}
+.apply .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.apply button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.apply button[disabled]{opacity:.6;cursor:wait}
+#guardian[hidden]{display:none}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr}.apply{padding:1.4rem}}
 </style>
 </head>
 <body>
@@ -270,6 +299,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="cstep" data-i="4"><span class="n">Step 4 of 4</span><h3>Smooth and finish</h3><p>Joins are smoothed, the pan is cleaned and checked, and then it goes to the baker.</p></div>
           </div>
       </div>
+    </section>
+
+    <section id="learn">
+      <h2>Learn the craft. Earn as you learn.</h2>
+      <p class="lede">Osita’s Fabric takes on apprentices at the workshop in Woji, Port Harcourt. An apprenticeship means you learn by working beside him on real jobs, not only by watching.</p>
+      <div class="learn">
+        <div class="item"><h3>Pan making</h3><p>Measure, cut, shape and form cake pans, bread pans and trays.</p></div>
+        <div class="item"><h3>Metal basics</h3><p>How to read a size, handle the metal safely and work with your hands and tools.</p></div>
+        <div class="item"><h3>Finishing</h3><p>Smooth joins, clean edges and checking each pan before it goes to a baker.</p></div>
+      </div>
+      <ul class="perks">
+        <li>Certificate on completion</li>
+        <li>Get paid or build connections while you work</li>
+        <li>Hands-on at the workshop in Woji</li>
+        <li>A deposit secures your place</li>
+      </ul>
+
+      <form class="apply" id="applyForm" novalidate>
+        <h3>Apply to learn</h3>
+        <p class="note">Fill this in and we will contact you with the details, including the deposit to secure your place.</p>
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+        <input type="hidden" name="subject" value="New apprenticeship application – Osita’s Fabric">
+        <input type="hidden" name="from_name" value="Osita’s Fabric website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fgrid">
+          <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Phone or WhatsApp number <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-area">Your area or city</label><input id="f-area" name="area" autocomplete="address-level2"></div>
+          <div class="field"><label for="f-skill">What do you want to learn?</label>
+            <select id="f-skill" name="skill"><option>All of it</option><option>Pan making</option><option>Metal basics</option><option>Finishing</option></select></div>
+          <div class="field"><label for="f-exp">Your experience</label>
+            <select id="f-exp" name="experience"><option>Complete beginner</option><option>Some experience</option><option>Already works with metal</option></select></div>
+          <div class="field"><label for="f-start">When would you like to start?</label>
+            <select id="f-start" name="start"><option>As soon as possible</option><option>Within a month</option><option>Later, I am just asking</option></select></div>
+          <div class="field"><label for="f-age">Your age group</label>
+            <select id="f-age" name="age"><option>18 or older</option><option>Under 18</option></select></div>
+          <div class="field full" id="guardian" hidden><label for="f-guard">Parent or guardian name and phone number</label><input id="f-guard" name="guardian"></div>
+          <div class="field full"><label for="f-msg">Anything else you want to tell us?</label><textarea id="f-msg" name="message"></textarea></div>
+          <label class="check full"><input type="checkbox" id="f-ok" required><span>I agree that Osita’s Fabric may contact me about this application.</span></label>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit" id="applyBtn">Send my application</button>
+          <a class="btn alt" id="applyWa" href="https://wa.me/2348065733400">Or send on WhatsApp</a>
+        </div>
+        <p class="fmsg" id="applyMsg" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section>
@@ -424,6 +500,29 @@ var cs=$("cs"),steps=document.querySelectorAll(".cstep");
 function setStep(i){cs.setAttribute("data-step",i);$("clab").textContent=i+". "+titles[i-1];steps.forEach(function(x){x.classList.toggle("on",+x.dataset.i===i)})}
 setStep(1);
 if("IntersectionObserver" in window){var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)setStep(+x.target.dataset.i)})},{rootMargin:"-40% 0px -40% 0px"});steps.forEach(function(x){so.observe(x)})}else{steps.forEach(function(x){x.classList.add("on")})}
+
+var af=$("applyForm"),am=$("applyMsg"),ab=$("applyBtn");
+function applyText(){var g=function(n){var e=af.elements[n];return e?e.value.trim():""};var t="Hello Osita\u2019s Fabric, I would like to apply to learn.\nName: "+g("name")+"\nPhone: "+g("phone")+"\nArea: "+g("area")+"\nLearn: "+g("skill")+"\nExperience: "+g("experience")+"\nStart: "+g("start")+"\nAge group: "+g("age");if(g("guardian"))t+="\nGuardian: "+g("guardian");if(g("message"))t+="\nNote: "+g("message");return t}
+function waLink(){return "https://wa.me/2348065733400?text="+encodeURIComponent(applyText())}
+function showMsg(cls,html){am.className="fmsg "+cls;am.innerHTML=html}
+af.elements.age.addEventListener("change",function(){var u=af.elements.age.value==="Under 18";$("guardian").hidden=!u;af.elements.guardian.required=u});
+$("applyWa").addEventListener("click",function(){this.href=waLink()});
+af.addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!af.elements.name.value.trim()||!af.elements.phone.value.trim()){showMsg("err","Please add your name and phone number.");(af.elements.name.value.trim()?af.elements.phone:af.elements.name).focus();return}
+ if(!$("f-ok").checked){showMsg("err","Please tick the box so we know we can contact you.");return}
+ if(af.elements.age.value==="Under 18"&&!af.elements.guardian.value.trim()){showMsg("err","Please add a parent or guardian name and phone number.");af.elements.guardian.focus();return}
+ if(af.elements.access_key.value.indexOf("YOUR_")===0){showMsg("err","The form is not switched on yet. Please <a href=\""+waLink()+"\">send this on WhatsApp</a> instead.");return}
+ if(af.elements.botcheck.checked)return;
+ var data={};new FormData(af).forEach(function(v,k){if(k!=="botcheck")data[k]=v});
+ data.message="Learn: "+data.skill+"\nExperience: "+data.experience+"\nStart: "+data.start+"\nArea: "+data.area+"\nAge group: "+data.age+(data.guardian?"\nGuardian: "+data.guardian:"")+"\n\n"+(data.message||"");
+ ab.disabled=true;ab.textContent="Sending...";
+ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+ .then(function(r){return r.json()})
+ .then(function(j){if(j.success){af.reset();$("guardian").hidden=true;showMsg("ok","Thank you! We have your application and will contact you soon. You can also <a href=\""+waLink()+"\">message us on WhatsApp</a>.")}else{throw new Error(j.message||"failed")}})
+ .catch(function(){showMsg("err","Something went wrong. Please <a href=\""+waLink()+"\">send this on WhatsApp</a> instead.")})
+ .then(function(){ab.disabled=false;ab.textContent="Send my application"});
+});
 
 render();
 })();
