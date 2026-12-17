@@ -66,7 +66,7 @@ section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
 .order .btn.alt{color:#fff;border-color:#fff}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:1rem}.pan{max-width:260px;order:-1}.order{padding:1.75rem}}
-@media (prefers-reduced-motion:no-preference){.pan{animation:settle .9s cubic-bezier(.2,.7,.2,1) backwards}@keyframes settle{from{transform:rotate(-14deg) scale(.94);opacity:0}to{transform:none;opacity:1}}}
+@media (prefers-reduced-motion:no-preference){.pan{animation:settle .9s cubic-bezier(.2,.7,.2,1) backwards}@keyframes settle{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}}
 
 /* polish: hover, reveal, ticker, builder */
 .btn{transition:transform .2s,box-shadow .2s}
@@ -86,7 +86,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 .pan{cursor:pointer;transition:transform .15s ease-out;will-change:transform}
 .pan.spin{animation:spin .9s cubic-bezier(.3,.7,.2,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin{40%{transform:scale(1.05)}}
 .hint{text-align:center;color:var(--muted);font-size:.9rem;margin:1rem 0 0}
 .ticker{overflow:hidden;background:var(--teal);color:#06292a;border-radius:999px;padding:.7rem 0;font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:1rem}
 .track{display:flex;width:max-content;animation:tick 28s linear infinite}
@@ -195,12 +195,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cstage{top:calc(5.8rem + env(safe-area-inset-top,0px))!important}
 @media (max-width:760px){.cstage{top:calc(5.2rem + env(safe-area-inset-top,0px))!important}}
 
-/* mascot */
+/* mascot inside pan */
 .panwrap{position:relative}
-.mascot{position:absolute;left:-7%;bottom:2.4rem;width:clamp(150px,22vw,200px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;z-index:3}
-.mascot .bubble{width:80%;margin-bottom:-14px;margin-left:4%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
-.mascot img{width:74%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#d6f3ee;border:5px solid var(--teal);box-shadow:0 10px 22px rgba(0,0,0,.28)}
-@media (max-width:760px){.panwrap{order:-1}.mascot{left:0;bottom:1.8rem;width:150px}}
+
+.pan .mpic{position:absolute;inset:12%;width:76%;height:76%;border-radius:50%;object-fit:cover;background:#d6f3ee;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
+.pan .wel{position:absolute;left:-35%;top:0;width:135%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));z-index:2}
+@media (max-width:760px){.panwrap{order:-1}.pan{max-width:230px;margin:0 0 0 auto}}
 </style>
 </head>
 <body>
@@ -220,8 +220,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div>
-        <p class="hint">Move over the pan, or tap it.</p><div class="mascot"><svg class="bubble" viewBox="0 0 160 118" aria-hidden="true"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><circle cx="118" cy="88" r="7" fill="#fff" stroke="#14b8a6" stroke-width="3"/><circle cx="128" cy="104" r="4.500" fill="#fff" stroke="#14b8a6" stroke-width="3"/><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></svg><img src="images/mascot.webp" width="640" height="640" decoding="async" alt="Friendly cartoon baker waving hello"></div></div>
+      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium pan with a friendly cartoon baker waving hello inside it. A thought bubble says Welcome."><img class="mpic" src="images/mascot.webp" width="640" height="640" decoding="async" alt=""><svg class="wel" viewBox="-35 0 135 100" aria-hidden="true"><g transform="translate(-9 13) scale(.28) translate(-73 -45)"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></g><g fill="#fff" stroke="#14b8a6" stroke-width="1"><circle cx="14" cy="20" r="3.2"/><circle cx="24" cy="24.5" r="2.4"/><circle cx="34" cy="28" r="1.8"/></g></svg></div>
+        <p class="hint">Move over the pan, or tap it.</p></div>
     </div>
 
     <div class="ticker" aria-hidden="true"><div class="track"><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span></div></div>
