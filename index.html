@@ -36,10 +36,10 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em}
 .hero p{max-width:34rem;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 1.75rem}
 .actions{display:flex;gap:.8rem;flex-wrap:wrap}
-.pan{width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;border-radius:50%;
+.pan{width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;border-radius:50%;
   background:radial-gradient(circle at 32% 28%,#f4f6f8 0,#c3cad1 38%,#8c96a0 72%,#6d7781 100%);
-  box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 10px rgba(255,255,255,.35);position:relative}
-.pan::before{content:"";position:absolute;inset:11%;border-radius:50%;
+  box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.35);position:relative}
+.pan::before{content:"";position:absolute;inset:6%;border-radius:50%;
   background:radial-gradient(circle at 60% 65%,#a7b0b8 0,#d9dee3 55%,#bcc4cb 100%);
   box-shadow:inset 0 8px 18px rgba(0,0,0,.3),inset 0 -4px 8px rgba(255,255,255,.5)}
 .pan::after{content:"";position:absolute;inset:44% 44%;border-radius:50%;background:var(--gold);opacity:.0}
@@ -150,7 +150,7 @@ dialog#lb button{border:0;border-radius:999px;background:var(--gold);color:var(-
 .ic:hover{border-color:var(--teal);transform:rotate(15deg)}
 .ic svg{width:1.3rem;height:1.3rem}
 .hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;right:-6%;top:50%;width:min(80vw,540px);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,210,63,.5),rgba(20,184,166,.28) 45%,transparent 70%);filter:blur(12px);z-index:-1;pointer-events:none}
+.hero::before{content:"";position:absolute;right:0;top:50%;width:min(62vw,400px);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,210,63,.5),rgba(20,184,166,.28) 45%,transparent 70%);filter:blur(12px);z-index:-1;pointer-events:none}
 .fl{position:absolute;left:var(--l);top:var(--t);width:var(--s);height:var(--s);transform:translate(var(--px,0px),var(--py,0px));transition:transform .25s ease-out;pointer-events:none;z-index:-1}
 .fl b{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f4f6f8,#b9c1c8 55%,#7f8a94);box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 8px 14px rgba(0,0,0,.2);animation:bob 5s ease-in-out infinite;animation-delay:var(--dl)}
 @keyframes bob{50%{transform:translateY(-14px)}}
@@ -164,41 +164,20 @@ dialog#lb button{border:0;border-radius:999px;background:var(--gold);color:var(-
 .sinfo{display:grid;gap:1rem;justify-items:start}
 .sbig{font:800 2rem "Bricolage Grotesque",sans-serif;margin:0}
 .sserv{margin:0;color:var(--muted)}
-#craft{background:var(--steel);color:#eef7f6;border-radius:32px;padding:3rem 2rem;margin:3.5rem 0;border-top:0}
-#craft h2{color:#fff}
-#craft .lede{color:#a8d5d1}
-.craft{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
-.cstage{position:sticky;top:calc(1.5rem + env(safe-area-inset-top,0px));background:#164c4d;border-radius:20px;padding:1.2rem;text-align:center;z-index:2}
-.cstage svg{width:100%;max-width:340px}
-.cstage .lab{margin:.4rem 0 0;font:700 1.1rem "Bricolage Grotesque",sans-serif;color:var(--gold)}
-.cstep{min-height:55vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .4s}
-.js .cstep{opacity:.3}.js .cstep.on{opacity:1}
-.cstep .n{color:var(--gold);font:800 .85rem "Bricolage Grotesque",sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.cstep h3{font-size:2rem;color:#fff;margin:.3rem 0 .6rem}
-.cstep p{margin:0;color:#c3e4e0;max-width:26rem}
-#cs g.c{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
-#cs[data-step="1"] #c1,#cs[data-step="2"] #c2,#cs[data-step="3"] #c3,#cs[data-step="4"] #c4{opacity:1;transform:none}
-.hammer{transform-origin:209px 120px;transform-box:view-box;animation:tap 1s ease-in-out infinite}
-@keyframes tap{50%{transform:rotate(-22deg)}}
-.spark{transform-origin:center;transform-box:fill-box;animation:tw 1.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
-@keyframes tw{50%{transform:scale(.3) rotate(45deg);opacity:.4}}
 @media (max-width:760px){
  .fl{display:none}.scalebox,.craft{grid-template-columns:1fr}
  #how,#craft{padding:2rem 1.2rem;border-radius:24px}
- .cstage{top:calc(.5rem + env(safe-area-inset-top,0px))}.cstage svg{max-width:210px}.cstep{min-height:42vh}.cstep h3{font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce){.hammer,.spark,.fl b{animation:none}}
 
 /* sticky header */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 10px 18px -12px rgba(15,61,62,.35);clip-path:inset(0 -100vmax -16px 0);transition:box-shadow .2s}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:39}
-.cstage{top:calc(5.8rem + env(safe-area-inset-top,0px))!important}
-@media (max-width:760px){.cstage{top:calc(5.2rem + env(safe-area-inset-top,0px))!important}}
 
 /* mascot inside pan */
 .panwrap{position:relative}
 
-.pan .mpic{position:absolute;inset:12%;width:76%;height:76%;border-radius:50%;object-fit:cover;background:#d6f3ee;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
+.pan .mpic{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;background:#d6f3ee;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
 .pan .wel{position:absolute;left:-35%;top:0;width:135%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));z-index:2}
 @media (max-width:760px){.panwrap{order:-1}.pan{max-width:230px;margin:0 0 0 auto}}
 
@@ -232,6 +211,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:760px){.fgrid{grid-template-columns:1fr}.apply{padding:1.4rem}}
 @media (max-width:520px){.hdr-order{display:none}.hd .btn{padding:.65rem 1.1rem}}
 .tile img{transition:transform .5s}
+
+body{overflow-x:clip}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-2;pointer-events:none;
+ background:linear-gradient(180deg,var(--bg) 0,transparent 14%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent) 0,color-mix(in srgb,var(--bg) 84%,transparent) 60%,var(--bg) 100%),url(images/baguette-tray.webp) center 38%/cover no-repeat}
+.join{margin-top:1.5rem}
+.join h3{font-size:1.7rem;margin-bottom:.3rem}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0 1.6rem}
+.rolecard{display:block;text-decoration:none;color:inherit}
+footer a{color:inherit}
 </style>
 </head>
 <body>
@@ -251,7 +239,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium pan with a friendly cartoon baker waving hello inside it. A thought bubble says Welcome."><img class="mpic" src="images/mascot.webp" width="640" height="640" decoding="async" alt=""><svg class="wel" viewBox="-35 0 135 100" aria-hidden="true"><g transform="translate(-9 13) scale(.28) translate(-73 -45)"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></g><g fill="#fff" stroke="#14b8a6" stroke-width="1"><circle cx="14" cy="20" r="3.2"/><circle cx="24" cy="24.5" r="2.4"/><circle cx="34" cy="28" r="1.8"/></g></svg></div>
+      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium pan with a friendly cartoon baker waving hello inside it. A thought bubble says Welcome."><img class="mpic" src="images/mascot.webp" width="640" height="640" decoding="async" alt=""><svg class="wel" viewBox="-35 0 135 100" aria-hidden="true"><g transform="translate(-9 13) scale(.28) translate(-73 -45)"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></g><g fill="#fff" stroke="#14b8a6" stroke-width="1"><circle cx="14" cy="18" r="3.2"/><circle cx="24" cy="21.5" r="2.4"/><circle cx="34" cy="24.5" r="1.8"/></g></svg></div>
         <p class="hint">Move over the pan, or tap it.</p></div>
     </div>
 
@@ -281,28 +269,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </section>
 
-    <section id="craft">
-      <h2>How a pan is made</h2>
-      <p class="lede">Scroll to follow a pan from a flat sheet to the finished piece.</p>
-      <div class="craft">
-        <div class="cstage">
-          <svg id="cs" data-step="1" viewBox="0 0 300 240" role="img" aria-label="Drawing of a pan being made, changing with each step">
-            <g id="c1" class="c"><rect x="40" y="40" width="220" height="160" rx="8" fill="url(#mt)"/><circle cx="150" cy="120" r="62" fill="none" stroke="#0f3d3e" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M60 188h30M100 188h30M140 188h30M180 188h30M220 188h20" stroke="#0f3d3e" stroke-width="2" opacity=".5"/></g>
-            <g id="c2" class="c"><circle cx="150" cy="120" r="62" fill="url(#mt)"/><circle cx="150" cy="120" r="48" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><g class="hammer"><rect x="190" y="52" width="48" height="24" rx="5" fill="#ffd23f"/><rect x="205" y="74" width="9" height="62" rx="3" fill="#c98b3c"/></g></g>
-            <g id="c3" class="c"><path d="M70 100L85 180Q150 202 215 180L230 100Z" fill="url(#mt)"/><ellipse cx="150" cy="100" rx="80" ry="20" fill="url(#mi)" stroke="#7f8a94" stroke-width="2"/></g>
-            <g id="c4" class="c"><circle cx="150" cy="120" r="82" fill="url(#mt)"/><circle cx="150" cy="120" r="68" fill="url(#mi)"/><path class="spark" style="--dl:0s" d="M228 34 l4.48 11.52 l11.52 4.48 l-11.52 4.48 l-4.48 -11.52 l4.48 -11.52 z" fill="#ffd23f"/><path class="spark" style="--dl:0.5s" d="M66 51 l3.08 7.92 l7.92 3.08 l-7.92 3.08 l-3.08 -7.92 l3.08 -7.92 z" fill="#ffd23f"/><path class="spark" style="--dl:1s" d="M236 180 l2.8000000000000003 7.199999999999999 l7.199999999999999 2.8000000000000003 l-7.199999999999999 2.8000000000000003 l-2.8000000000000003 -7.199999999999999 l2.8000000000000003 -7.199999999999999 z" fill="#ffd23f"/></g>
-          </svg>
-          <p class="lab" id="clab">1. Measure and cut</p>
-        </div>
-        <div>
-          <div class="cstep" data-i="1"><span class="n">Step 1 of 4</span><h3>Measure and cut</h3><p>Every pan starts as a flat metal sheet, marked to the exact size and cut by hand.</p></div>
-          <div class="cstep" data-i="2"><span class="n">Step 2 of 4</span><h3>Shape the metal</h3><p>The metal is beaten and rolled into shape so the walls come out even all the way round.</p></div>
-          <div class="cstep" data-i="3"><span class="n">Step 3 of 4</span><h3>Raise the sides</h3><p>The sides are raised and the edges folded for strength, so the pan keeps its shape in a hot oven.</p></div>
-          <div class="cstep" data-i="4"><span class="n">Step 4 of 4</span><h3>Smooth and finish</h3><p>Joins are smoothed, the pan is cleaned and checked, and then it goes to the baker.</p></div>
-          </div>
-      </div>
-    </section>
-
     <section id="learn">
       <h2>Learn the craft. Earn as you learn.</h2>
       <p class="lede">Osita’s Fabric takes on apprentices at the workshop in Woji, Port Harcourt. An apprenticeship means you learn by working beside him on real jobs, not only by watching.</p>
@@ -318,36 +284,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <li>A deposit secures your place</li>
       </ul>
 
-      <form class="apply" id="applyForm" novalidate>
-        <h3>Apply to learn</h3>
-        <p class="note">Fill this in and we will contact you with the details, including the deposit to secure your place.</p>
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-        <input type="hidden" name="subject" value="New apprenticeship application – Osita’s Fabric">
-        <input type="hidden" name="from_name" value="Osita’s Fabric website">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="fgrid">
-          <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="f-phone">Phone or WhatsApp number <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-          <div class="field"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-          <div class="field"><label for="f-area">Your area or city</label><input id="f-area" name="area" autocomplete="address-level2"></div>
-          <div class="field"><label for="f-skill">What do you want to learn?</label>
-            <select id="f-skill" name="skill"><option>All of it</option><option>Pan making</option><option>Metal basics</option><option>Finishing</option></select></div>
-          <div class="field"><label for="f-exp">Your experience</label>
-            <select id="f-exp" name="experience"><option>Complete beginner</option><option>Some experience</option><option>Already works with metal</option></select></div>
-          <div class="field"><label for="f-start">When would you like to start?</label>
-            <select id="f-start" name="start"><option>As soon as possible</option><option>Within a month</option><option>Later, I am just asking</option></select></div>
-          <div class="field"><label for="f-age">Your age group</label>
-            <select id="f-age" name="age"><option>18 or older</option><option>Under 18</option></select></div>
-          <div class="field full" id="guardian" hidden><label for="f-guard">Parent or guardian name and phone number</label><input id="f-guard" name="guardian"></div>
-          <div class="field full"><label for="f-msg">Anything else you want to tell us?</label><textarea id="f-msg" name="message"></textarea></div>
-          <label class="check full"><input type="checkbox" id="f-ok" required><span>I agree that Osita’s Fabric may contact me about this application.</span></label>
-        </div>
-        <div class="row">
-          <button class="btn" type="submit" id="applyBtn">Send my application</button>
-          <a class="btn alt" id="applyWa" href="https://wa.me/2348065733400">Or send on WhatsApp</a>
-        </div>
-        <p class="fmsg" id="applyMsg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="join">
+        <h3>Join Osita’s Fabric</h3>
+        <p class="lede">Want to learn, work with us, partner or invest? Pick the one that fits you and tell us a little about yourself.</p>
+        <div class="roles"><a class="item rolecard" href="apply.html?role=apprentice"><h3>Apprentice</h3><p>Learn pan making, metal basics and finishing hands-on at the workshop in Woji.</p><span class="ask">Apply &rarr;</span></a><a class="item rolecard" href="apply.html?role=coworker"><h3>Co-worker</h3><p>Already have metalwork or finishing skills? Work with us on bakery orders.</p><span class="ask">Apply &rarr;</span></a><a class="item rolecard" href="apply.html?role=collaborator"><h3>Collaborator</h3><p>Bakeries, suppliers, trainers and creators who want to build something with us.</p><span class="ask">Apply &rarr;</span></a><a class="item rolecard" href="apply.html?role=investor"><h3>Investor</h3><p>Help the workshop grow and reach more bakers. Tell us what you have in mind.</p><span class="ask">Apply &rarr;</span></a></div>
+        <a class="btn" href="apply.html">Apply as an apprentice, co-worker, collaborator or investor</a>
+      </div>
     </section>
 
     <section>
@@ -444,7 +386,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </section>
   </main>
 
-  <footer>Osita’s Fabric · Handmade baking pans · Port Harcourt, Rivers State, Nigeria</footer>
+  <footer>Osita’s Fabric · Handmade baking pans · Port Harcourt, Rivers State, Nigeria · <a href="gallery.html">Gallery</a> · <a href="apply.html">Join us</a></footer>
 </div>
 <a class="fab" href="https://wa.me/2348065733400?text=Hello%2C%20I%20want%20to%20order%20a%20baking%20pan." aria-label="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.6.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <script>
@@ -498,34 +440,6 @@ function sc(v){v=+v;document.querySelectorAll("#rings i").forEach(function(i){i.
 $("sform").addEventListener("input",function(e){if(e.target.name==="sz")sc(e.target.value)});
 document.querySelectorAll("#rings i").forEach(function(i){i.addEventListener("click",function(){var r=document.querySelector("input[name=sz][value='"+i.dataset.s+"']");if(r){r.checked=true;sc(i.dataset.s)}})});
 sc(10);
-var titles=["Measure and cut","Shape the metal","Raise the sides","Smooth and finish"];
-var cs=$("cs"),steps=document.querySelectorAll(".cstep");
-function setStep(i){cs.setAttribute("data-step",i);$("clab").textContent=i+". "+titles[i-1];steps.forEach(function(x){x.classList.toggle("on",+x.dataset.i===i)})}
-setStep(1);
-if("IntersectionObserver" in window){var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)setStep(+x.target.dataset.i)})},{rootMargin:"-40% 0px -40% 0px"});steps.forEach(function(x){so.observe(x)})}else{steps.forEach(function(x){x.classList.add("on")})}
-
-var af=$("applyForm"),am=$("applyMsg"),ab=$("applyBtn");
-function applyText(){var g=function(n){var e=af.elements[n];return e?e.value.trim():""};var t="Hello Osita\u2019s Fabric, I would like to apply to learn.\nName: "+g("name")+"\nPhone: "+g("phone")+"\nArea: "+g("area")+"\nLearn: "+g("skill")+"\nExperience: "+g("experience")+"\nStart: "+g("start")+"\nAge group: "+g("age");if(g("guardian"))t+="\nGuardian: "+g("guardian");if(g("message"))t+="\nNote: "+g("message");return t}
-function waLink(){return "https://wa.me/2348065733400?text="+encodeURIComponent(applyText())}
-function showMsg(cls,html){am.className="fmsg "+cls;am.innerHTML=html}
-af.elements.age.addEventListener("change",function(){var u=af.elements.age.value==="Under 18";$("guardian").hidden=!u;af.elements.guardian.required=u});
-$("applyWa").addEventListener("click",function(){this.href=waLink()});
-af.addEventListener("submit",function(e){
- e.preventDefault();
- if(!af.elements.name.value.trim()||!af.elements.phone.value.trim()){showMsg("err","Please add your name and phone number.");(af.elements.name.value.trim()?af.elements.phone:af.elements.name).focus();return}
- if(!$("f-ok").checked){showMsg("err","Please tick the box so we know we can contact you.");return}
- if(af.elements.age.value==="Under 18"&&!af.elements.guardian.value.trim()){showMsg("err","Please add a parent or guardian name and phone number.");af.elements.guardian.focus();return}
- if(af.elements.access_key.value.indexOf("YOUR_")===0){showMsg("err","The form is not switched on yet. Please <a href=\""+waLink()+"\">send this on WhatsApp</a> instead.");return}
- if(af.elements.botcheck.checked)return;
- var data={};new FormData(af).forEach(function(v,k){if(k!=="botcheck")data[k]=v});
- data.message="Learn: "+data.skill+"\nExperience: "+data.experience+"\nStart: "+data.start+"\nArea: "+data.area+"\nAge group: "+data.age+(data.guardian?"\nGuardian: "+data.guardian:"")+"\n\n"+(data.message||"");
- ab.disabled=true;ab.textContent="Sending...";
- fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
- .then(function(r){return r.json()})
- .then(function(j){if(j.success){af.reset();$("guardian").hidden=true;showMsg("ok","Thank you! We have your application and will contact you soon. You can also <a href=\""+waLink()+"\">message us on WhatsApp</a>.")}else{throw new Error(j.message||"failed")}})
- .catch(function(){showMsg("err","Something went wrong. Please <a href=\""+waLink()+"\">send this on WhatsApp</a> instead.")})
- .then(function(){ab.disabled=false;ab.textContent="Send my application"});
-});
 
 render();
 })();
