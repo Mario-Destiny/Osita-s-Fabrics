@@ -259,6 +259,28 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
 .dropin a.more{margin-top:.3rem;border-top:1px solid var(--line);border-radius:0 0 12px 12px;font-weight:600;color:var(--focus)}
 @media (max-width:430px){.hdr-gal{display:none}}
 @media (max-width:520px){.brand svg.lg-wm{height:1.5rem}.hd{gap:.5rem}.menu>.btn{padding:.65rem 1.1rem}}
+
+/* phone header fit */
+.hd{flex:none}
+.brand{min-width:0}
+@media (max-width:520px){
+ header.top{padding:.7rem 1rem;gap:.5rem}
+ .brand svg.lg-wm{height:1.3rem}
+ .hd{gap:.4rem}
+ .ic{width:2.3rem;height:2.3rem}
+ .menu>.btn{padding:.55rem .95rem;font-size:.92rem}
+ .menu>.btn svg{width:.8rem;height:.8rem;margin-left:.3rem}
+}
+@media (max-width:470px){.hdr-gal{display:none}}
+@media (max-width:360px){.brand svg.lg-wm{height:1.15rem}}
+
+/* clean top section */
+.hero{display:block;text-align:center;padding:4.5rem 0 4rem}
+.hero::before{display:none}
+.hero h1{max-width:17ch;margin-inline:auto}
+.hero p{margin:1.25rem auto 1.75rem}
+.hero .actions{justify-content:center}
+@media (max-width:760px){.hero{padding:2.6rem 0 2.8rem}}
 </style>
 </head>
 <body>
@@ -270,7 +292,7 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
   
 
   <main id="top">
-    <div class="hero"><i class="fl" data-z="0.6" style="--l:46%;--t:2%;--s:34px;--dl:0s"><b></b></i><i class="fl" data-z="1.4" style="--l:1%;--t:80%;--s:58px;--dl:-2s"><b></b></i><i class="fl" data-z="1" style="--l:90%;--t:72%;--s:44px;--dl:-3.5s"><b></b></i>
+    <div class="hero">
       <div>
         <h1>Baking pans <em>made by hand</em> in Port Harcourt.</h1>
         <p>Strong, even-heating pans for home bakers and bakeries. Choose a standard size or tell us the size you need and we will make it.</p>
@@ -279,7 +301,6 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div></div>
     </div>
 
     <div class="ticker" aria-hidden="true"><div class="track"><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span></div></div>
@@ -431,10 +452,6 @@ if("IntersectionObserver" in window){
  els.forEach(function(e){io.observe(e)});
 }else{els.forEach(function(e){e.classList.add("in")})}
 document.querySelectorAll(".item").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
-var pan=document.querySelector(".pan"),hero=document.querySelector(".hero");
-hero.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=pan.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);x=Math.max(-1.5,Math.min(1.5,x));y=Math.max(-1.5,Math.min(1.5,y));pan.style.transform="perspective(700px) rotateX("+(-y*12)+"deg) rotateY("+(x*12)+"deg)"});
-hero.addEventListener("pointerleave",function(){pan.style.transform=""});
-pan.addEventListener("click",function(){pan.classList.remove("spin");void pan.offsetWidth;pan.classList.add("spin")});
 var S={shape:"round",size:10,depth:3,qty:1};
 var names={round:"round",square:"square",loaf:"loaf"};
 function render(){
@@ -465,8 +482,6 @@ function paint(){var d=eff()==="dark";th.setAttribute("aria-label",d?"Switch to 
 try{var sv=localStorage.getItem("theme");if(sv==="dark"||sv==="light")root.setAttribute("data-theme",sv)}catch(e){}
 th.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()});
 paint();
-var fls=document.querySelectorAll(".fl");
-hero.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=hero.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-0.5,ny=(e.clientY-r.top)/r.height-0.5;fls.forEach(function(f){var z=+f.dataset.z;f.style.setProperty("--px",(nx*z*70)+"px");f.style.setProperty("--py",(ny*z*70)+"px")})});
 function sc(v){v=+v;document.querySelectorAll("#rings i").forEach(function(i){i.classList.toggle("on",+i.dataset.s===v)});var n=Math.max(1,Math.round(Math.PI*v*v/4/4.2));$("sbig").textContent=v+" in round pan";$("ssrv").textContent="Rough guide: serves about "+n+" people.";$("sask").href="https://wa.me/2348065733400?text="+encodeURIComponent("Hello Osita\u2019s Fabric, I would like to ask about a "+v+" inch round pan.")}
 $("sform").addEventListener("input",function(e){if(e.target.name==="sz")sc(e.target.value)});
 document.querySelectorAll("#rings i").forEach(function(i){i.addEventListener("click",function(){var r=document.querySelector("input[name=sz][value='"+i.dataset.s+"']");if(r){r.checked=true;sc(i.dataset.s)}})});
