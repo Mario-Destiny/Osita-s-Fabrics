@@ -177,7 +177,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* mascot inside pan */
 .panwrap{position:relative}
 
-.pan .mpic{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;background:#d6f3ee;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
+.pan .mpic{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.2)}
 .pan .wel{position:absolute;left:-35%;top:0;width:135%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));z-index:2}
 @media (max-width:760px){.panwrap{order:-1}.pan{max-width:230px;margin:0 0 0 auto}}
 
@@ -281,7 +281,7 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
-      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium pan with a friendly cartoon baker waving hello inside it. A thought bubble says Welcome."><img class="mpic" src="images/mascot.webp" width="640" height="640" decoding="async" alt=""><svg class="wel" viewBox="-35 0 135 100" aria-hidden="true"><g transform="translate(-9 13) scale(.28) translate(-73 -45)"><g fill="#14b8a6" stroke="#14b8a6" stroke-width="5"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/></g><g fill="#fff"><circle cx="30" cy="42" r="22"/><circle cx="60" cy="30" r="26"/><circle cx="96" cy="34" r="24"/><circle cx="116" cy="52" r="18"/><circle cx="86" cy="60" r="22"/><circle cx="46" cy="60" r="22"/><rect x="26" y="34" width="98" height="40"/></g><text x="72" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3d3e" font-family="Bricolage Grotesque,system-ui,sans-serif">Welcome</text></g><g fill="#fff" stroke="#14b8a6" stroke-width="1"><circle cx="14" cy="18" r="3.2"/><circle cx="24" cy="21.5" r="2.4"/><circle cx="34" cy="24.5" r="1.8"/></g></svg></div>
+      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium pan holding a collection of baking pans in many shapes"><img class="mpic" src="images/vintage-pans.webp" width="640" height="640" decoding="async" alt=""></div>
         <p class="hint">Move over the pan, or tap it.</p></div>
     </div>
 
