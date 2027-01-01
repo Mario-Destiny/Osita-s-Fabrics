@@ -273,14 +273,6 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
 }
 @media (max-width:470px){.hdr-gal{display:none}}
 @media (max-width:360px){.brand svg.lg-wm{height:1.15rem}}
-
-/* clean top section */
-.hero{display:block;text-align:center;padding:4.5rem 0 4rem}
-.hero::before{display:none}
-.hero h1{max-width:17ch;margin-inline:auto}
-.hero p{margin:1.25rem auto 1.75rem}
-.hero .actions{justify-content:center}
-@media (max-width:760px){.hero{padding:2.6rem 0 2.8rem}}
 </style>
 </head>
 <body>
@@ -301,6 +293,7 @@ header.top{padding:.8rem clamp(1rem,2.6vw,2.6rem);box-shadow:0 10px 18px -14px r
           <a class="btn alt" href="#builder">Design your pan</a>
         </div>
       </div>
+      <div class="panwrap"><div class="pan" role="img" aria-label="Round aluminium cake pan seen from above"></div></div>
     </div>
 
     <div class="ticker" aria-hidden="true"><div class="track"><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span><span>Round cake pans</span><span>Loaf pans</span><span>Baking trays</span><span>Custom sizes</span><span>Made locally</span><span>Built to last</span><span>Fair prices</span><span>Handmade in Port Harcourt</span></div></div>
@@ -452,6 +445,10 @@ if("IntersectionObserver" in window){
  els.forEach(function(e){io.observe(e)});
 }else{els.forEach(function(e){e.classList.add("in")})}
 document.querySelectorAll(".item").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+var pan=document.querySelector(".pan"),hero=document.querySelector(".hero");
+hero.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=pan.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);x=Math.max(-1.5,Math.min(1.5,x));y=Math.max(-1.5,Math.min(1.5,y));pan.style.transform="perspective(700px) rotateX("+(-y*12)+"deg) rotateY("+(x*12)+"deg)"});
+hero.addEventListener("pointerleave",function(){pan.style.transform=""});
+pan.addEventListener("click",function(){pan.classList.remove("spin");void pan.offsetWidth;pan.classList.add("spin")});
 var S={shape:"round",size:10,depth:3,qty:1};
 var names={round:"round",square:"square",loaf:"loaf"};
 function render(){
